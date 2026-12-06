@@ -1,0 +1,21 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*
+  Cache-Control: public, max-age=86400
+
+/styles.css
+  Cache-Control: public, max-age=300
+
+/site.js
+  Cache-Control: public, max-age=300
+
+/start/tap*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+  Cache-Control: no-cache
+
+/start/samples/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=300

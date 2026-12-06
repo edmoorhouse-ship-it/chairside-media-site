@@ -1,0 +1,26 @@
+/* Chairside Media — Architectural C. Shared by every current site lockup. */
+.brand{--brand-color:#172c48;--brand-size:36px;--brand-name-size:26px;display:inline-flex;align-items:center;gap:9px;flex-shrink:0;color:var(--brand-color);text-decoration:none;line-height:1;white-space:nowrap}
+.brand .brand-mark,.large-mark{display:block;flex-shrink:0;fill:none;stroke:none;overflow:visible}
+.brand .brand-mark{width:var(--brand-size);height:var(--brand-size)}
+.brand-c{fill:var(--brand-color,#172c48);stroke:none}
+.brand-accent{fill:#244edd;stroke:none}
+.brand-wordmark{display:inline-flex;align-items:baseline;gap:7px}
+.brand-name{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:var(--brand-name-size);font-weight:600;line-height:1;letter-spacing:-.65px}
+.brand-descriptor{font-family:'DM Sans',Arial,sans-serif;font-size:12px;font-weight:500;line-height:1;letter-spacing:.09em}
+.brand--inverse{--brand-color:#ffffff}
+.brand.brand--compact{--brand-size:28px;--brand-name-size:22px;gap:7px}
+.large-mark{width:62px;height:62px;margin-bottom:25px;--brand-color:#172c48}
+.large-mark.brand--inverse{--brand-color:#ffffff}
+.privacy-back{font-size:13px;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
+.privacy-footer{border-top:1px solid #d3deeb;padding-block:28px;background:#f7f9fc}
+.privacy-footer-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+@media(max-width:680px){
+  .brand{--brand-size:32px;--brand-name-size:24px;gap:8px}
+  .brand-wordmark{gap:6px}
+  .brand-name{letter-spacing:-.55px}
+  .large-mark{width:47px;height:47px;margin-top:4px}
+  .footer-main>.brand,.footer-top>.brand{grid-column:1/-1}
+  .footer-main>p,.footer-top>p{grid-column:1;grid-row:2}
+  .footer-main>div,.footer-top>.footer-contact{grid-column:2;grid-row:2}
+}
+@media(max-width:370px){.brand{--brand-size:28px;--brand-name-size:22px;gap:7px}}

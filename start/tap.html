@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Private sample · Chairside Media</title>
+<style>
+:root{--blue:#244edd;--ink:#172c48;--muted:#52657d;--paper:#f7f9fc;--line:#d5dfea}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:460px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom))}
+.badge{display:block;text-align:center;font-size:14px;font-weight:600;line-height:1.35;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px}
+.badge span{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.player{margin:16px auto 0;width:100%;aspect-ratio:9/16;max-height:72dvh;background:var(--ink);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.player video{width:100%;height:100%;object-fit:contain;background:var(--ink)}
+.missing{color:#e4ebff;text-align:center;padding:30px;font-size:16px}
+.text-btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;min-height:58px;border-radius:12px;background:var(--blue);color:#fff;font-weight:650;font-size:17px;text-decoration:none}
+.text-btn:active{background:#1d3fb4}
+.more{display:block;width:max-content;margin:14px auto 0;padding:8px 4px;color:var(--blue);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#abbcff}
+.terms{margin:16px 4px 0;font-size:13px;color:var(--muted);text-align:center;line-height:1.6}
+.sig{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <p class="badge" id="badge">Private sample · Not posted<span>Chairside Media · Fort Lauderdale</span></p>
+  <div class="player" id="player"><p class="missing">Loading…</p></div>
+  <a class="text-btn" id="textBtn" href="sms:+13526651018">Text Evan · (352) 665-1018</a>
+  <a class="more" href="/start/">See how it works →</a>
+  <p class="terms">No patient is ever shown. You own every clip. Nothing posts without your OK. No contract.</p>
+  <p class="sig">Evan Moorhouse · Chairside Media · Fort Lauderdale</p>
+</main>
+<script>
+/* One line per practice: link code -> who it's for. The video file is /start/samples/<code>.mp4 */
+var SAMPLES = {
+  "bartlett-lp2wz": {dr: "Dr. Bartlett", practice: "Dream Smile Center"},
+  "green-xg8rt": {dr: "Dr. Green", practice: "DG Dental"},
+  "marks-bqlfo": {dr: "Dr. Marks", practice: "Advanced Smile Solutions"},
+  "selmic-km3k7": {dr: "Dr. Selmic", practice: "Dental Las Olas"},
+  "arocha-tg54i": {dr: "Dr. Arocha", practice: "Coral Ridge Smile"},
+  "sunny-0mt52": {dr: "Dr. Sunny", practice: "Denteast"},
+  "slatkoff-mjjr3": {dr: "Dr. Slatkoff", practice: "Smiles by Dr. Josh"},
+  "yap-fxn8t": {dr: "Dr. Yap", practice: "Island City Dental"},
+  "wagner-5ufhg": {dr: "Dr. Wagner", practice: "Ultimate Smile Dental"},
+  "michel-92cvt": {dr: "Dr. Michel", practice: "Raynald Michel, DDS"},
+  "sajoo-v2u1h": {dr: "Dr. Sajoo", practice: "Sajoo Smiles"},
+  "almaghazchi-crsd1": {dr: "Dr. Al-Maghazchi", practice: "Smiland Dental"},
+  "arguello-ju4v2": {dr: "Dr. Arguello", practice: "Arguello Dentistry"},
+  "hernandez-dmps8": {dr: "Dr. Hernandez and Dr. Barber Hernandez", practice: "The Dental Loft"},
+  "beraj-5nvqp": {dr: "Dr. Beraj", practice: "WOW Dental Center"},
+  "maco-gtz6e": {dr: "Dr. Maco", practice: "Dentistry By The Sea"},
+  "taylor-bxys0": {dr: "Dr. Taylor", practice: "Renew Family Dental"},
+  "gottardi-45l41": {dr: "Dr. Gottardi", practice: "Blue Palm Dentistry"},
+  "barnard-9kll6": {dr: "Dr. Barnard", practice: "Michael Barnard DDS PA"},
+  "petruk-xs42e": {dr: "Dr. Petruk", practice: "Tarpon River Dental"},
+  "arias-rrf1v": {dr: "Dr. Arias", practice: "Sergio R. Arias, DDS, MS"},
+  "munoz-c6484": {dr: "Dr. Munoz", practice: "Solara Dental Boutique"},
+  "espinosa-7jqv9": {dr: "Dr. Espinosa", practice: "Espinosa Dental & Implant Center"},
+  "warner-d55vm": {dr: "Dr. Warner", practice: "Island City Smiles"},
+  "sierra-0v67s": {dr: "Dr. Sierra", practice: "Sierra Dental"},
+  "karedan-4al5e": {dr: "Dr. Karedan", practice: "Gold Coast Dental Center"},
+  "rodriguez-u9utr": {dr: "Dr. Rodriguez", practice: "Excellence in Dentistry"},
+  "severchenko-oquh3": {dr: "Dr. Severchenko", practice: "NewStar Dental"},
+  "pechter-zr0h1": {dr: "Dr. Pechter", practice: "Joseph Pechter, DMD - Periodontics and Dental Implant Surgery"},
+  "yani-u4c4d": {dr: "Dr. Yani", practice: "GreenEwe Dental"},
+  "lapin-s5kt9": {dr: "Dr. Lapin", practice: "Lauderdale Dental and Implant Center"},
+  "zaslavsky-7adnf": {dr: "Dr. Zaslavsky", practice: "Dr. Max Zaslavsky, DMD"},
+  "massri-kmlkj": {dr: "Dr. Massri", practice: "Confident Smile"},
+  "eriks-s0ovd": {dr: "Dr. Eriks", practice: "Eriks Dental Group of Fort Lauderdale"},
+  "dallas-ehwwl": {dr: "Dr. Dallas", practice: "Las Olas Dental Centre"},
+  "martinez-v2bwn": {dr: "Dr. Martinez", practice: "1500 Dental"},
+  "georgiev-z3j05": {dr: "Dr. Georgiev", practice: "Sunny Dental of Wilton Manors"},
+  "costabile-kyor1": {dr: "Dr. Costabile", practice: "Dental Associates of Boca Raton @ Wilton Manors"},
+  "johnson-ddmxi": {dr: "Dr. Johnson", practice: "Premier Smile Center"},
+  "barogiannis-hydky": {dr: "Dr. Barogiannis", practice: "Barogiannis & Associates, DMD, PA"},
+  "camacho-05syu": {dr: "Dr. Camacho", practice: "Fort Lauderdale Periodontics and Implant Dentistry"},
+  "bodnar-1yq5n": {dr: "Dr. Bodnar", practice: "Gabor Bodnar DMD PA"},
+  "daashoush-bodds": {dr: "Dr. Daashoush", practice: "Pearl White Dentistry"},
+  "goyal-thpra": {dr: "Dr. Goyal", practice: "Oakland Park Family Dental"},
+  "llera-wrn3j": {dr: "Dr. Llera", practice: "Llera Dental"},
+  "senatus-25uth": {dr: "Dr. Senatus", practice: "MLS Dentistry"},
+  "arocha-9kldm": {dr: "Dr. Alexander and Dr. Arocha", practice: "AA Dental Associates"},
+  "zachariah-e1roa": {dr: "Dr. Zachariah", practice: "The House of Dentistry"},
+  "scerbo-cm59b": {dr: "Dr. Scerbo", practice: "Florida Smiles Dental"},
+  "hart-73w19": {dr: "Dr. Trevor Hart and Dr. Kelly Hart", practice: "Hart to Hart Dental"},
+  "escalante-inxtj": {dr: "Dr. Escalante", practice: "Las Olas Dentistry"},
+  "lipovetskiy-vy10f": {dr: "Dr. Lipovetskiy", practice: "Advanced Dental Wellness Center"},
+  "lopez-jl2fh": {dr: "Dr. Lopez", practice: "Coral Bay Smiles"}
+};
+(function () {
+  var code = (new URLSearchParams(location.search).get("v") || "").toLowerCase();
+  var s = /^[a-z0-9-]{3,40}$/.test(code) ? SAMPLES[code] : null;
+  var badge = document.getElementById("badge"), player = document.getElementById("player"), btn = document.getElementById("textBtn");
+  var who = s ? s.dr : "";
+  var place = s && s.practice ? s.practice : "";
+  if (s) {
+    badge.innerHTML = "";
+    badge.appendChild(document.createTextNode("Private sample for " + who + " · Not posted"));
+    var sub = document.createElement("span");
+    sub.textContent = (place ? place + " · " : "") + "Chairside Media";
+    badge.appendChild(sub);
+    document.title = "Private sample for " + who;
+  }
+  var body = s ? "Hi Evan, " + who + (place ? " at " + place : "") + " here. I watched the sample." : "Hi Evan, I got your card.";
+  btn.href = "sms:+13526651018?&body=" + encodeURIComponent(body);
+
+  function showMissing() {
+    player.innerHTML = "";
+    var p = document.createElement("p");
+    p.className = "missing";
+    p.textContent = "This video isn't up yet. Tap below to text Evan and he'll send it.";
+    player.appendChild(p);
+  }
+  if (!s) { showMissing(); return; }
+  var v = document.createElement("video");
+  v.src = "/start/samples/" + code + ".mp4";
+  v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "metadata";
+  v.setAttribute("controlslist", "nodownload");
+  v.onerror = showMissing;
+  /* Fit the frame to the video: a phone recording stays tall, a Loom screen recording goes wide. */
+  v.onloadedmetadata = function () {
+    if (v.videoWidth && v.videoHeight) {
+      player.style.aspectRatio = v.videoWidth + " / " + v.videoHeight;
+      if (v.videoWidth > v.videoHeight) player.style.maxHeight = "none";
+    }
+  };
+  player.innerHTML = ""; player.appendChild(v);
+})();
+</script>
+</body>
+</html>

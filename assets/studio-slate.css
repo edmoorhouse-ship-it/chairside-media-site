@@ -1,0 +1,26 @@
+/* A typographic studio slate. Service description, not sample footage. */
+.studio-slate{margin:0;min-width:0;background:#172c48;color:#fff;border-radius:8px;padding:36px;display:flex;flex-direction:column;align-items:flex-start;gap:36px}
+.studio-slate-mark{display:block;width:80px;height:80px;flex:none;fill:none;stroke:none}
+.studio-slate-title{margin:0;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:600;font-size:clamp(32px,3vw,44px);letter-spacing:-1.2px;line-height:1.12}
+.studio-slate-note{margin:0;padding-top:23px;border-top:1px solid #ffffff35;width:100%;font-family:'DM Sans',Arial,sans-serif;font-size:15px;line-height:1.6;color:#e2e9f3}
+.hero-studio{grid-area:sample;align-self:center;justify-self:center;width:100%;max-width:440px}
+.studio-slate-content{display:contents}
+.founder-poster{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:8px 8px 0 0}
+.founder-intro-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border:1px solid #ffffff60;border-radius:5px;background:#fff;color:#172c48;padding:12px 14px;font:600 14px/1.5 'DM Sans',Arial,sans-serif;text-align:center}
+.founder-intro-button svg{width:20px;height:20px;fill:#244edd;stroke:none;flex-shrink:0}
+.founder-intro-button:hover{background:#e2e9f3}
+.hero-studio:has(.founder-poster:not([hidden])){padding:0;gap:0;max-width:340px;overflow:hidden}
+.hero-studio:has(.founder-poster:not([hidden])) .founder-intro-button{width:calc(100% - 32px);margin:16px}
+@media(max-width:1000px){.studio-slate{padding:28px;gap:30px}.studio-slate-title{font-size:34px}.studio-slate-mark{width:64px;height:64px}}
+@media(max-width:680px){
+ .studio-landing .hero-grid{grid-template-areas:'audience' 'title' 'description' 'actions' 'price' 'note' 'sample'}
+ .hero-studio{margin-top:30px;max-width:none}
+ .studio-slate{padding:25px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:start}
+ .studio-slate-mark{width:44px;height:44px;margin-top:1px}
+ .studio-slate-title{font-size:30px;letter-spacing:-.8px;line-height:1.15}
+ .studio-slate-note{grid-column:1/-1;font-size:13px;padding-top:17px}
+ .studio-slate-note br{display:none}
+ .founder-intro-button,.founder-poster{grid-column:1/-1}
+ .hero-studio:has(.founder-poster:not([hidden])){display:flex}
+}
+@media(max-width:370px){.studio-slate{padding:21px;gap:15px;grid-template-columns:36px minmax(0,1fr)}.studio-slate-mark{width:36px;height:36px}.studio-slate-title{font-size:26px}}
